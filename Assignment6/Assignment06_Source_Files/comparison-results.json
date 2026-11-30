@@ -1,0 +1,200 @@
+{
+  "results": [
+    {
+      "test": "T1",
+      "t": "12:00",
+      "d": 60,
+      "blocked": false,
+      "expected": "available",
+      "code": "available",
+      "low": "available"
+    },
+    {
+      "test": "T2",
+      "t": "10:30",
+      "d": 60,
+      "blocked": false,
+      "expected": "overlapping",
+      "code": "overlapping",
+      "low": "overlapping"
+    },
+    {
+      "test": "T3",
+      "t": "12:00",
+      "d": 60,
+      "blocked": true,
+      "expected": "blocked",
+      "code": "blocked",
+      "low": "blocked"
+    },
+    {
+      "test": "T4",
+      "t": "12:00",
+      "d": 0,
+      "blocked": false,
+      "expected": "invalid-time",
+      "code": "invalid-time",
+      "low": "invalid-time"
+    },
+    {
+      "test": "T5",
+      "t": "12:00",
+      "d": 121,
+      "blocked": false,
+      "expected": "too-long",
+      "code": "too-long",
+      "low": "too-long"
+    },
+    {
+      "test": "T6",
+      "t": "08:00",
+      "d": 60,
+      "blocked": false,
+      "expected": "past-request",
+      "code": "past-request",
+      "low": "past-request"
+    },
+    {
+      "test": "T7",
+      "t": "11:00",
+      "d": 120,
+      "blocked": false,
+      "expected": "available",
+      "code": "available",
+      "low": "available"
+    },
+    {
+      "test": "T8",
+      "expected": "unchanged",
+      "code": "unchanged",
+      "low": "unchanged"
+    }
+  ],
+  "appsmithEditorTests": [
+    {
+      "test": "T1",
+      "expected": "available",
+      "actual": "available",
+      "status": "PASS"
+    },
+    {
+      "test": "T2",
+      "expected": "overlapping",
+      "actual": "overlapping",
+      "status": "PASS"
+    },
+    {
+      "test": "T3",
+      "expected": "blocked",
+      "actual": "blocked",
+      "status": "PASS"
+    },
+    {
+      "test": "T4",
+      "expected": "invalid-time",
+      "actual": "invalid-time",
+      "status": "PASS"
+    },
+    {
+      "test": "T5",
+      "expected": "too-long",
+      "actual": "too-long",
+      "status": "PASS"
+    },
+    {
+      "test": "T6",
+      "expected": "past-request",
+      "actual": "past-request",
+      "status": "PASS"
+    },
+    {
+      "test": "T7",
+      "expected": "available",
+      "actual": "available",
+      "status": "PASS"
+    },
+    {
+      "test": "T8",
+      "expected": "Bookings unchanged",
+      "actual": "Bookings unchanged",
+      "status": "PASS"
+    }
+  ],
+  "current": [
+    {
+      "now": "-1",
+      "before": {
+        "available": true,
+        "message": "Room A-101 is available from 12:00 to 13:00 (60 min)."
+      },
+      "after": {
+        "available": false,
+        "message": "Simulated current time must be a whole number of minutes between 00:00 and 24:00."
+      }
+    },
+    {
+      "now": "540.5",
+      "before": {
+        "available": true,
+        "message": "Room A-101 is available from 12:00 to 13:00 (60 min)."
+      },
+      "after": {
+        "available": false,
+        "message": "Simulated current time must be a whole number of minutes between 00:00 and 24:00."
+      }
+    },
+    {
+      "now": "1441",
+      "before": {
+        "available": false,
+        "message": "Start time must be after the current time (24:01). You entered 12:00."
+      },
+      "after": {
+        "available": false,
+        "message": "Simulated current time must be a whole number of minutes between 00:00 and 24:00."
+      }
+    },
+    {
+      "now": "NaN",
+      "before": {
+        "available": false,
+        "message": "Start time must be after the current time (NaN:NaN). You entered 12:00."
+      },
+      "after": {
+        "available": false,
+        "message": "Simulated current time must be a whole number of minutes between 00:00 and 24:00."
+      }
+    }
+  ],
+  "extra": [
+    {
+      "t": "9:30",
+      "d": 15,
+      "blocked": false,
+      "code": "available",
+      "low": "invalid-time"
+    },
+    {
+      "t": "12:00",
+      "d": "1e2",
+      "blocked": false,
+      "code": "invalid-time",
+      "low": "available"
+    },
+    {
+      "t": "10:30",
+      "d": 60,
+      "blocked": true,
+      "code": "overlapping",
+      "low": "blocked"
+    },
+    {
+      "t": "23:30",
+      "d": 121,
+      "blocked": false,
+      "code": "invalid-time",
+      "low": "too-long"
+    }
+  ],
+  "appsmithPublic": false
+}
